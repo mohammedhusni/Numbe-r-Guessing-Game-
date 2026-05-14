@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number</title>
+    <style>
+        /* Base page styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The main game card */
+        .game-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+            max-width: 90%;
+        }
+
+        /* Heading */
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* Input field */
+        #guess {
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        #guess:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        /* Check button */
+        #check {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #check:hover {
+            background-color: #45a049;
+        }
+
+        #check:active {
+            transform: scale(0.95);
+        }
+
+        /* Answer feedback text */
+        #youranswer {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-top: 15px;
+            min-height: 24px; /* Keeps layout from shifting */
+        }
+
+        /* Score text */
+        #tscore {
+            font-size: 22px;
+            color: #ff5722;
+            font-weight: 900;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wrapped your HTML in a container class -->
+    <div class="game-container">
+        <h1>Guess The Number Game<br><small style="font-size: 16px; color: #777;">from 1 to 10</small></h1>
+
+        <input type="number" id="guess" placeholder="Enter Your Guess (1-10)" min="1" max="10">
+        <br>
+        <button id="check" onclick="check()">Check!</button> 
+
+        <div id="youranswer">Waiting for your guess...</div>
+        <p id="tscore">Score : 10</p>
+    </div>
+
+    <script>
+        //select the input box
+        var guessnum = document.getElementById("guess");
+        var youranswer = document.getElementById("youranswer"); // fixed variable name to match your HTML usage
+        var tscore = document.getElementById("tscore"); // fixed variable name to match your HTML usage
+        
+        var score = 10;
+        
+        function check() 
+        {
+            // Generate a new random number for each guess (optional, but makes it a continuous game)
+            var n = Math.floor(Math.random() * 10) + 1; // +1 to make it strictly 1-10 instead of 0-9
+            var enterednum = guessnum.value;
+
+            // Validate if input is empty
+            if(enterednum === "") {
+                alert("Please enter a number first!");
+                return;
+            }
+
+            if (enterednum == n)
+            {
+                score = score + 1;
+                tscore.textContent = "Score : " + score;
+                console.log("Your Answer is Correct");
+                youranswer.textContent = "✅ Correct!";
+                youranswer.style.color = "#4CAF50"; // Turn text green
+                alert("Congratulations! You guessed the correct number: " + n);
+            }
+            else
+            {
+                score = score - 1;
+                tscore.textContent = "Score : " + score;
+                console.log("Your Answer is Wrong");
+                youranswer.textContent = "❌ Wrong! It was " + n;
+                youranswer.style.color = "#f44336"; // Turn text red
+                alert("Sorry! Your guess is wrong. The correct number was: " + n);
+            }
+            
+            // Clear the input after checking
+            guessnum.value = "";
+            guessnum.focus();
+        }
+    </script>
+</body>
+</html>
